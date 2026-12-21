@@ -53,7 +53,7 @@ jobs:
       - name: Terraform Plan
         id: plan
         working-directory: ${{ env.TF_WORKING_DIR }}
-        run: terraform plan -no-color -out=tfplan
+        run: terraform plan -var-file="dev.tfvars" -out=tfplan -no-color
 
       - name: Save Plan Artifact
         uses: actions/upload-artifact@v4
