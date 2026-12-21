@@ -1,19 +1,29 @@
 variable "aws_region" {
-  type    = string
-  default = "ap-southeast-2"
+  description = "AWS region where resources will be deployed"
+  type        = string
 }
 
 variable "environment" {
-  type    = string
-  default = "dev"
+  description = "Deployment environment (dev, stage, prod)"
+  type        = string
+
+  validation {
+    condition     = contains(["dev", "stage", "prod"], var.environment)
+    error_message = "Environment must be one of: dev, stage, or prod."
+  }
 }
 
 variable "cluster_name" {
-  type    = string
-  default = "manav-eks-dev"
+  description = "Name of the EKS cluster"
+  type        = string
 }
 
 variable "kubernetes_version" {
-  type    = string
-  default = "1.31"
+  description = "EKS Kubernetes version"
+  type        = string
+
+  validation {
+    condition     = can(regex("^1\\.(3[5-7])$", var.kubernetes_version))
+    error_message = "Use a supported EKS version (1.35 - 1.37) to avoid Extended Support charges."
+  }
 }
